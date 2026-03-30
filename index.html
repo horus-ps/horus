@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Horus PlayStation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+background:black;
+color:gold;
+font-family:Arial;
+text-align:center;
+padding-top:80px;
+}
+
+.box{
+border:2px solid gold;
+padding:30px;
+width:300px;
+margin:auto;
+border-radius:15px;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px;
+border-radius:8px;
+border:none;
+}
+
+button{
+background:gold;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Horus</h1>
+<p>تسجيل زيارة البلايستيشن</p>
+
+<input id="name" placeholder="الاسم">
+
+<input id="phone" placeholder="رقم التليفون">
+
+<button onclick="save()">تسجيل</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+
+function save(){
+
+let name=document.getElementById("name").value
+let phone=document.getElementById("phone").value
+
+if(name==""||phone==""){
+document.getElementById("msg").innerHTML="اكتب البيانات"
+return
+}
+
+let today=new Date().toDateString()
+
+let last=localStorage.getItem(phone)
+
+if(last==today){
+document.getElementById("msg").innerHTML="انت سجلت النهارده"
+return
+}
+
+localStorage.setItem(phone,today)
+
+document.getElementById("msg").innerHTML="تم تسجيل زيارتك"
+
+}
+
+</script>
+
+</body>
+</html>
